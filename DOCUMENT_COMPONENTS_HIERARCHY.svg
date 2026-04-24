@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="900" height="1200" viewBox="0 0 900 1200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="layoutGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#e8e0ff"/>
+      <stop offset="100%" style="stop-color:#f9f0ff"/>
+    </linearGradient>
+    <linearGradient id="providersGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#d0e8ff"/>
+      <stop offset="100%" style="stop-color:#e8f4ff"/>
+    </linearGradient>
+    <linearGradient id="hooksGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#d0ffd0"/>
+      <stop offset="100%" style="stop-color:#e8ffe8"/>
+    </linearGradient>
+    <linearGradient id="pageGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#fff0d0"/>
+      <stop offset="100%" style="stop-color:#fff8e8"/>
+    </linearGradient>
+    <linearGradient id="componentsGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#c8e6c9"/>
+      <stop offset="100%" style="stop-color:#e8f5e9"/>
+    </linearGradient>
+    <linearGradient id="depsGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#b2ebf2"/>
+      <stop offset="100%" style="stop-color:#e0f7fa"/>
+    </linearGradient>
+    <linearGradient id="contextGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffcdd2"/>
+      <stop offset="100%" style="stop-color:#ffebee"/>
+    </linearGradient>
+    
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.15"/>
+    </filter>
+    
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#666"/>
+    </marker>
+
+    <style type="text/css">
+      .layer-header { cursor: pointer; }
+      .layer-header:hover rect { stroke-width: 3; }
+      .toggle-icon { font-family: monospace; font-size: 20px; font-weight: bold; fill: #fff; pointer-events: none; }
+    </style>
+  </defs>
+  
+  <rect width="100%" height="100%" fill="#f5f5f5"/>
+  
+  <text x="450" y="40" font-family="system-ui, sans-serif" font-size="28" font-weight="bold" text-anchor="middle" fill="#333">
+    dApp Components Hierarchy
+  </text>
+  <text x="450" y="65" font-family="system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#666">
+    Click layer headers to expand/collapse
+  </text>
+  
+  <!-- Layer 4 Header -->
+  <g id="layer4-header" class="layer-header" onclick="toggleLayer('layer4')">
+    <rect x="120" y="100" width="760" height="35" fill="#43a047" stroke="#2e7d32" stroke-width="2" rx="6"/>
+    <text x="140" y="125" font-family="system-ui, sans-serif" font-size="14" font-weight="bold" fill="#fff">LAYER 4: UI Components</text>
+    <text id="layer4-toggle" x="850" y="125" class="toggle-icon">-</text>
+  </g>
+  
+  <!-- Layer 4 Content -->
+  <g id="layer4">
+    <rect x="120" y="125" width="760" height="280" fill="url(#componentsGrad)" stroke="#43a047" stroke-width="2" rx="10" filter="url(#shadow)"/>
+    
+    <rect x="140" y="140" width="160" height="60" fill="#fff" stroke="#43a047" stroke-width="2" rx="6"/>
+    <text x="220" y="175" font-family="system-ui, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#2e7d32">FileUploader</text>
+    <text x="220" y="190" font-family="system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#666">Component</text>
+    
+    <rect x="320" y="140" width="160" height="60" fill="#fff" stroke="#43a047" stroke-width="2" rx="6"/>
+    <text x="400" y="175" font-family="system-ui, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#2e7d32">DocumentSigner</text>
+    <text x="400" y="190" font-family="system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#666">Component</text>
+    
+    <rect x="500" y="140" width="160" height="60" fill="#fff" stroke="#43a047" stroke-width="2" rx="6"/>
+    <text x="580" y="175" font-family="system-ui, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#2e7d32">DocumentVerifier</text>
+    <text x="580" y="190" font-family="system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#666">Component</text>
+    
+    <rect x="680" y="140" width="160" height="60" fill="#fff" stroke="#43a047" stroke-width="2" rx="6"/>
+    <text x="760" y="175" font-family="system-ui, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#2e7d32">DocumentHistory</text>
+    <text x="760" y="190" font-family="system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#666">Component</text>
+    
+    <rect x="140" y="230" width="340" height="40" fill="#e8f5e9" stroke="#43a047" stroke-width="1" rx="4"/>
+    <text x="180" y="257" font-family="system-ui, sans-serif" font-size="12" fill="#2e7d32">Upload &amp; Sign Tab</text>
+    <text x="350" y="257" font-family="system-ui, sans-serif" font-size="12" fill="#2e7d32">Verify Tab</text>
+    <text x="460" y="257" font-family="system-ui, sans-serif" font-size="12" fill="#2e7d32">History Tab</text>
+    
+    <rect x="140" y="290" width="340" height="40" fill="#e8f5e9" stroke="#43a047" stroke-width="1" rx="4"/>
+    <text x="180" y="317" font-family="system-ui, sans-serif" font-size="12" fill="#2e7d32">Main Content Area</text>
+    
+    <rect x="500" y="290" width="340" height="40" fill="#e8f5e9" stroke="#43a047" stroke-width="1" rx="4"/>
+    <text x="540" y="317" font-family="system-ui, sans-serif" font-size="12" fill="#2e7d32">Header Section</text>
+    <text x="700" y="317" font-family="system-ui, sans-serif" font-size="12" fill="#2e7d32">Wallet Connection</text>
+    
+    <rect x="140" y="350" width="700" height="40" fill="url(#pageGrad)" stroke="#fb8c00" stroke-width="2" rx="4"/>
+    <text x="220" y="375" font-family="system-ui, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#e65100">Home Page</text>
+  </g>
+  
+  <!-- Layer 3 Header -->
+  <g id="layer3-header" class="layer-header" onclick="toggleLayer('layer3')">
+    <rect x="120" y="420" width="760" height="35" fill="#388e3c" stroke="#2e7d32" stroke-width="2" rx="6"/>
+    <text x="140" y="445" font-family="system-ui, sans-serif" font-size="14" font-weight="bold" fill="#fff">LAYER 3: Custom Hooks</text>
+    <text id="layer3-toggle" x="850" y="445" class="toggle-icon">-</text>
+  </g>
+  
+  <!-- Layer 3 Content -->
+  <g id="layer3">
+    <rect x="120" y="445" width="760" height="240" fill="url(#hooksGrad)" stroke="#388e3c" stroke-width="2" rx="10" filter="url(#shadow)"/>
+    
+    <rect x="140" y="465" width="170" height="50" fill="#fff" stroke="#388e3c" stroke-width="2" rx="6"/>
+    <text x="225" y="495" font-family="system-ui, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#1b5e20">useMetaMask Hook</text>
+    
+    <rect x="330" y="465" width="170" height="50" fill="#fff" stroke="#388e3c" stroke-width="2" rx="6"/>
+    <text x="415" y="495" font-family="system-ui, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#1b5e20">useContract Hook</text>
+    
+    <rect x="520" y="465" width="170" height="50" fill="#fff" stroke="#388e3c" stroke-width="2" rx="6"/>
+    <text x="605" y="495" font-family="system-ui, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#1b5e20">useFileHash Hook</text>
+    
+    <rect x="710" y="465" width="140" height="50" fill="#fff" stroke="#388e3c" stroke-width="2" rx="6"/>
+    <text x="780" y="495" font-family="system-ui, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#1b5e20">useQuery</text>
+    
+    <rect x="180" y="545" width="140" height="40" fill="url(#depsGrad)" stroke="#0097a7" stroke-width="2" rx="4"/>
+    <text x="250" y="570" font-family="system-ui, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#006064">Hash Utils</text>
+    
+    <rect x="340" y="545" width="140" height="40" fill="url(#depsGrad)" stroke="#0097a7" stroke-width="2" rx="4"/>
+    <text x="410" y="570" font-family="system-ui, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#006064">Ethers Utils</text>
+    
+    <rect x="500" y="545" width="160" height="40" fill="url(#depsGrad)" stroke="#0097a7" stroke-width="2" rx="4"/>
+    <text x="580" y="570" font-family="system-ui, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#006064">File Upload</text>
+    <text x="580" y="582" font-family="system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#006064">Handling</text>
+    
+    <rect x="680" y="545" width="170" height="40" fill="url(#depsGrad)" stroke="#0097a7" stroke-width="2" rx="4"/>
+    <text x="765" y="570" font-family="system-ui, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#006064">Document Data</text>
+    <text x="765" y="582" font-family="system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#006064">Fetching</text>
+    
+    <rect x="140" y="605" width="340" height="40" fill="#e0f2f1" stroke="#0097a7" stroke-width="1" rx="4"/>
+    <text x="170" y="630" font-family="system-ui, sans-serif" font-size="11" fill="#006064">Navigation Tabs (on Home Page)</text>
+    <text x="460" y="630" font-family="system-ui, sans-serif" font-size="11" fill="#006064">Header Section (on Home Page)</text>
+  </g>
+  
+  <!-- Layer 2 Header -->
+  <g id="layer2-header" class="layer-header" onclick="toggleLayer('layer2')">
+    <rect x="120" y="700" width="760" height="35" fill="#1e88e5" stroke="#1565c0" stroke-width="2" rx="6"/>
+    <text x="140" y="725" font-family="system-ui, sans-serif" font-size="14" font-weight="bold" fill="#fff">LAYER 2: Context Providers</text>
+    <text id="layer2-toggle" x="850" y="725" class="toggle-icon">-</text>
+  </g>
+  
+  <!-- Layer 2 Content -->
+  <g id="layer2">
+    <rect x="120" y="720" width="760" height="240" fill="url(#providersGrad)" stroke="#1e88e5" stroke-width="2" rx="10" filter="url(#shadow)"/>
+    
+    <rect x="140" y="740" width="200" height="50" fill="#fff" stroke="#1e88e5" stroke-width="2" rx="6"/>
+    <text x="240" y="770" font-family="system-ui, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#0d47a1">MetaMask Provider</text>
+    <text x="240" y="785" font-family="system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#666">(context provider)</text>
+    
+    <rect x="360" y="740" width="210" height="50" fill="#fff" stroke="#1e88e5" stroke-width="2" rx="6"/>
+    <text x="465" y="770" font-family="system-ui, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#0d47a1">QueryClientProvider</text>
+    <text x="465" y="785" font-family="system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#666">(context provider)</text>
+    
+    <rect x="590" y="740" width="160" height="50" fill="#fff" stroke="#1e88e5" stroke-width="2" rx="6"/>
+    <text x="670" y="770" font-family="system-ui, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#0d47a1">ThemeProvider</text>
+    <text x="670" y="785" font-family="system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#666">(context provider)</text>
+    
+    <rect x="200" y="820" width="160" height="40" fill="url(#contextGrad)" stroke="#e53935" stroke-width="2" rx="4"/>
+    <text x="280" y="845" font-family="system-ui, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#c62828">MetaMask Context</text>
+    
+    <rect x="400" y="820" width="140" height="40" fill="#e8f5e9" stroke="#388e3c" stroke-width="2" rx="4"/>
+    <text x="470" y="845" font-family="system-ui, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#1b5e20">useMetaMask</text>
+    
+    <rect x="560" y="820" width="130" height="40" fill="#e8f5e9" stroke="#388e3c" stroke-width="2" rx="4"/>
+    <text x="625" y="845" font-family="system-ui, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#1b5e20">useContract</text>
+    
+    <rect x="710" y="820" width="140" height="40" fill="#e8f5e9" stroke="#388e3c" stroke-width="2" rx="4"/>
+    <text x="780" y="845" font-family="system-ui, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#1b5e20">useQuery Hook</text>
+    
+    <rect x="140" y="880" width="340" height="40" fill="url(#providersGrad)" stroke="#1e88e5" stroke-width="1" rx="4"/>
+    <text x="165" y="905" font-family="system-ui, sans-serif" font-size="12" fill="#0d47a1">Providers Layer - useMetaMask &amp; useQuery Hooks</text>
+  </g>
+  
+  <!-- Layer 1 Header -->
+  <g id="layer1-header" class="layer-header" onclick="toggleLayer('layer1')">
+    <rect x="120" y="980" width="760" height="35" fill="#e53935" stroke="#c62828" stroke-width="2" rx="6"/>
+    <text x="140" y="1005" font-family="system-ui, sans-serif" font-size="14" font-weight="bold" fill="#fff">LAYER 1: Configuration</text>
+    <text id="layer1-toggle" x="850" y="1005" class="toggle-icon">-</text>
+  </g>
+  
+  <!-- Layer 1 Content -->
+  <g id="layer1">
+    <rect x="120" y="1010" width="760" height="160" fill="url(#contextGrad)" stroke="#e53935" stroke-width="2" rx="10" filter="url(#shadow)"/>
+    
+    <rect x="140" y="1030" width="200" height="50" fill="#fff" stroke="#e53935" stroke-width="2" rx="6"/>
+    <text x="240" y="1055" font-family="system-ui, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#c62828">Contract ABI</text>
+    <text x="240" y="1070" font-family="system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#666">&amp; Address</text>
+    
+    <rect x="360" y="1030" width="140" height="50" fill="#fff" stroke="#e53935" stroke-width="2" rx="6"/>
+    <text x="430" y="1055" font-family="system-ui, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#c62828">Hash Utils</text>
+    <text x="430" y="1070" font-family="system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#666">(SHA-256)</text>
+    
+    <rect x="520" y="1030" width="150" height="50" fill="#fff" stroke="#e53935" stroke-width="2" rx="6"/>
+    <text x="595" y="1055" font-family="system-ui, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#c62828">Ethers</text>
+    <text x="595" y="1070" font-family="system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#666">Configuration</text>
+    
+    <rect x="690" y="1030" width="160" height="50" fill="#fff" stroke="#e53935" stroke-width="2" rx="6"/>
+    <text x="770" y="1055" font-family="system-ui, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#c62828">Icons Config</text>
+    <text x="770" y="1070" font-family="system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#666">(lucide-react)</text>
+    
+    <rect x="140" y="1100" width="200" height="40" fill="url(#layoutGrad)" stroke="#7b1fa2" stroke-width="2" rx="4"/>
+    <text x="240" y="1125" font-family="system-ui, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#6a1b9a">Root Layout</text>
+  </g>
+  
+  <!-- Connection Lines -->
+  <g id="connections" stroke="#666" stroke-width="1.5" fill="none" marker-end="url(#arrowhead)">
+    <line x1="220" y1="205" x2="220" y2="420"/>
+    <line x1="400" y1="205" x2="400" y2="420"/>
+    <line x1="580" y1="205" x2="580" y2="420"/>
+    <line x1="760" y1="205" x2="760" y2="420"/>
+    
+    <line x1="225" y1="515" x2="225" y2="700"/>
+    <line x1="415" y1="515" x2="415" y2="700"/>
+    <line x1="605" y1="515" x2="605" y2="700"/>
+    <line x1="780" y1="515" x2="780" y2="700"/>
+    
+    <line x1="240" y1="790" x2="240" y2="980"/>
+    <line x1="465" y1="790" x2="465" y2="980"/>
+    <line x1="670" y1="790" x2="670" y2="980"/>
+    
+    <line x1="180" y1="1080" x2="180" y2="1100"/>
+    <line x1="430" y1="1080" x2="430" y2="1100"/>
+    <line x1="595" y1="1080" x2="595" y2="1100"/>
+    <line x1="770" y1="1080" x2="770" y2="1100"/>
+  </g>
+  
+  <script type="text/javascript">
+    function toggleLayer(layerId) {
+      var layer = document.getElementById(layerId);
+      var toggle = document.getElementById(layerId + '-toggle');
+      
+      if (layer.style.display === 'none') {
+        layer.style.display = 'block';
+        toggle.textContent = '-';
+      } else {
+        layer.style.display = 'none';
+        toggle.textContent = '+';
+      }
+    }
+  </script>
+</svg>
