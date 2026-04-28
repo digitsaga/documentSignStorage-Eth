@@ -27,6 +27,9 @@ forge test --match-test testStoreDocument
 # Run tests with verbose output
 forge test -vvv
 
+# Run tests with gas reporting
+forge test --gas-report
+
 # Run coverage
 forge coverage
 
@@ -143,14 +146,60 @@ try {
 
 - Use Tailwind CSS with dark mode support
 - Use `clsx` and `tailwind-merge` for conditional classes
+- Custom animations for enhanced UX:
+  - Fade-in, slide-in, scale-in animations for content reveal
+  - Shake animation for error feedback
+  - Pulse animations for loading states
+  - Bounce-in for success states
+  - Hover scale effects on interactive elements
+
+### Component Stylings
+
+### Buttons
+```jsx
+// Primary with hover scale
+<button className="bg-primary-500 hover:bg-primary-600 hover:scale-105 text-white px-4 py-2 rounded-lg font-medium transition-colors duration-200">
+// Loading state
+<button className="bg-primary-500 hover:bg-primary-600 text-white px-4 py-2 rounded-lg font-medium transition-colors animate-pulse">
+// Secondary  
+<button className="bg-secondary-100 hover:bg-secondary-200 text-secondary-700 px-4 py-2 rounded-lg font-medium transition-colors">
+// Ghost
+<button className="hover:bg-secondary-100 text-secondary-600 px-4 py-2 rounded-lg font-medium transition-colors">
+```
+
+### Cards
+```jsx
+// Standard card
+<div className="bg-secondary-100 rounded-xl p-6 shadow-sm border border-secondary-200">
+// Card with slide-in animation
+<div className="bg-secondary-100 rounded-xl p-6 shadow-sm border border-secondary-200 animate-slide-up">
+// Card with fade-in animation
+<div className="bg-secondary-100 rounded-xl p-6 shadow-sm border border-secondary-200 animate-fade-in">
+```
+
+### Inputs
+```jsx
+<input className="w-full px-4 py-2 bg-secondary-50 border border-secondary-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all">
+// Input with focus scale
+<input className="w-full px-4 py-2 bg-secondary-50 border border-secondary-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 focus:scale-105 outline-none transition-all">
+```
+
+### Navigation
+- Use `flex gap-x` for horizontal nav items
+- Active state: `text-primary-600 border-b-2 border-primary-500`
+- Hover state: `text-primary-500 bg-primary-50`
+
+### States
+- **Disabled:** `opacity-50 cursor-not-allowed pointer-events-none`
+- **Loading:** `animate-pulse`
+- **Error:** `border-red-500 focus:ring-red-500 animate-shake`
+- **Success:** `border-green-500 focus:ring-green-500 animate-bounce-in`
 
 ### Testing
 
 - Jest for frontend, Foundry for smart contracts
 - Follow naming: `*.test.ts` or `*.test.tsx`
 - Test one thing per test with descriptive names
-
----
 
 ## Project Structure
 
@@ -164,10 +213,10 @@ sc/                   # Smart contract (Foundry)
 dapp/                 # Next.js frontend
 ├── app/              # App router pages
 ├── components/       # React components
-├── contexts/         # React contexts
-├── hooks/            # Custom hooks
-├── utils/            # Utility functions
-└── types/            # TypeScript types
+├── contexts/        # React contexts
+├── hooks/           # Custom hooks
+├── utils/           # Utility functions
+└── types/          # TypeScript types
 ```
 
 ---
@@ -176,7 +225,7 @@ dapp/                 # Next.js frontend
 
 ```bash
 # Run local blockchain
-cd sc && anvil
+anvil
 
 # Deploy contract locally
 cd sc && make deploy-local
@@ -186,6 +235,3 @@ cd sc && make deploy-sepolia
 ```
 
 Note: To run the frontend with a local contract, start Anvil first, then run `npm run dev` in the dapp directory.
-  Apr 13 
-  Session   AGENTS.md creation and guidelines for codebase op…
-  Continue  opencode -s ses_2bbcec139ffeHQ40RCQXZNvzg9

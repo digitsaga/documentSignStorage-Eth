@@ -117,25 +117,25 @@ export function DocumentVerifier() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
 
-      <div className="space-y-6">
+      <div className="space-y-4">
         {/* File Upload */}
         <div>
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
+          <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-2">
             Select File to Verify
           </label>
-          <div className="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg p-6 hover:border-blue-400 dark:hover:border-blue-500 transition-colors bg-gray-50 dark:bg-gray-700/50">
+          <div className="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-md p-4 hover:border-blue-400 dark:hover:border-blue-500 transition-colors bg-gray-50 dark:bg-gray-700/50">
             <input
               type="file"
               onChange={handleFileChange}
-              className="w-full"
+              className="w-full text-sm"
               accept="*/*"
             />
           </div>
           {file && (
-            <div className="mt-3 flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-300">
-              <Upload className="w-4 h-4" />
+            <div className="mt-2 flex items-center space-x-1.5 text-xs text-gray-600 dark:text-gray-300">
+              <Upload className="w-3 h-3" />
               <span>Selected: {file.name} ({(file.size / 1024).toFixed(2)} KB)</span>
             </div>
           )}
@@ -143,7 +143,7 @@ export function DocumentVerifier() {
 
         {/* Signer Address Input */}
         <div>
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
+          <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-2">
             Signer Address
           </label>
           <input
@@ -151,7 +151,7 @@ export function DocumentVerifier() {
             value={signerAddress}
             onChange={(e) => setSignerAddress(e.target.value)}
             placeholder="0x..."
-            className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
+            className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white text-sm"
           />
         </div>
 
@@ -159,16 +159,16 @@ export function DocumentVerifier() {
         <button
           onClick={handleVerify}
           disabled={!file || !signerAddress.trim() || isVerifying}
-          className="w-full flex items-center justify-center space-x-3 px-6 py-4 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-medium"
+          className={`w-full flex items-center justify-center space-x-2 px-4 py-2.5 bg-blue-600 text-white rounded-md hover:bg-blue-700 ${isVerifying ? '' : 'hover:scale-[1.02]'} disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200 text-sm font-medium`}
         >
           {isVerifying ? (
             <>
-              <Loader2 className="w-5 h-5 animate-spin" />
+              <Loader2 className="w-4 h-4 animate-spin" />
               <span>Verifying...</span>
             </>
           ) : (
             <>
-              <Shield className="w-5 h-5" />
+              <Shield className="w-4 h-4" />
               <span>Verify</span>
             </>
           )}
@@ -176,18 +176,18 @@ export function DocumentVerifier() {
 
         {/* Verification Result */}
         {verificationResult && (
-          <div className={`rounded-lg p-6 border ${
+          <div className={`rounded-lg p-4 border ${
             verificationResult.isValid 
               ? 'bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800' 
               : 'bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800'
-          }`}>
-            <div className="flex items-center space-x-3 mb-4">
+          } ${verificationResult.isValid ? 'animate-bounce-in' : 'animate-shake'} `}>
+            <div className="flex items-center space-x-2 mb-3">
               {verificationResult.isValid ? (
-                <CheckCircle className="w-6 h-6 text-green-600 dark:text-green-400" />
+                <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400" />
               ) : (
-                <AlertCircle className="w-6 h-6 text-red-600 dark:text-red-400" />
+                <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400" />
               )}
-              <span className={`text-lg font-semibold ${
+              <span className={`text-sm font-semibold ${
                 verificationResult.isValid 
                   ? 'text-green-800 dark:text-green-200' 
                   : 'text-red-800 dark:text-red-200'
@@ -197,8 +197,8 @@ export function DocumentVerifier() {
             </div>
 
             {verificationResult.error && (
-              <div className="mb-4 p-3 bg-white dark:bg-gray-800 rounded border border-red-200 dark:border-red-700">
-                <p className={`text-sm ${
+              <div className="mb-3 p-2 bg-white dark:bg-gray-800 rounded border border-red-200 dark:border-red-700">
+                <p className={`text-xs ${
                   verificationResult.isValid 
                     ? 'text-green-600 dark:text-green-400' 
                     : 'text-red-600 dark:text-red-400'
@@ -209,14 +209,14 @@ export function DocumentVerifier() {
             )}
 
             {verificationResult.documentInfo && (
-              <div className="space-y-4">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="space-y-3">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div>
-                    <div className="flex items-center space-x-2 mb-2">
-                      <Hash className="w-4 h-4 text-gray-600 dark:text-gray-400" />
-                      <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Document Hash:</span>
+                    <div className="flex items-center space-x-1.5 mb-1.5">
+                      <Hash className="w-3 h-3 text-gray-600 dark:text-gray-400" />
+                      <span className="text-xs font-medium text-gray-700 dark:text-gray-300">Document Hash:</span>
                     </div>
-                    <div className="bg-white dark:bg-gray-800 rounded p-3 border border-gray-200 dark:border-gray-600">
+                    <div className="bg-white dark:bg-gray-800 rounded p-2 border border-gray-200 dark:border-gray-600">
                       <code className="text-xs font-mono text-gray-900 dark:text-white break-all">
                         {verificationResult.documentInfo.hash}
                       </code>
@@ -224,11 +224,11 @@ export function DocumentVerifier() {
                   </div>
 
                   <div>
-                    <div className="flex items-center space-x-2 mb-2">
-                      <User className="w-4 h-4 text-gray-600 dark:text-gray-400" />
-                      <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Signer:</span>
+                    <div className="flex items-center space-x-1.5 mb-1.5">
+                      <User className="w-3 h-3 text-gray-600 dark:text-gray-400" />
+                      <span className="text-xs font-medium text-gray-700 dark:text-gray-300">Signer:</span>
                     </div>
-                    <div className="bg-white dark:bg-gray-800 rounded p-3 border border-gray-200 dark:border-gray-600">
+                    <div className="bg-white dark:bg-gray-800 rounded p-2 border border-gray-200 dark:border-gray-600">
                       <code className="text-xs font-mono text-gray-900 dark:text-white break-all">
                         {verificationResult.documentInfo.signer}
                       </code>
@@ -237,12 +237,12 @@ export function DocumentVerifier() {
                 </div>
 
                 <div>
-                  <div className="flex items-center space-x-2 mb-2">
-                    <Clock className="w-4 h-4 text-gray-600 dark:text-gray-400" />
-                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Timestamp:</span>
+                  <div className="flex items-center space-x-1.5 mb-1.5">
+                    <Clock className="w-3 h-3 text-gray-600 dark:text-gray-400" />
+                    <span className="text-xs font-medium text-gray-700 dark:text-gray-300">Timestamp:</span>
                   </div>
-                  <div className="bg-white dark:bg-gray-800 rounded p-3 border border-gray-200 dark:border-gray-600">
-                    <code className="text-sm font-mono text-gray-900 dark:text-white">
+                  <div className="bg-white dark:bg-gray-800 rounded p-2 border border-gray-200 dark:border-gray-600">
+                    <code className="text-xs font-mono text-gray-900 dark:text-white">
                       {new Date(Number(verificationResult.documentInfo.timestamp) * 1000).toLocaleString()}
                     </code>
                   </div>
@@ -256,7 +256,7 @@ export function DocumentVerifier() {
         {(file || signerAddress || verificationResult) && (
           <button
             onClick={reset}
-            className="w-full px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors font-medium"
+            className="w-full px-3 py-1.5 bg-gray-600 text-white rounded-md hover:bg-gray-700 transition-colors text-sm font-medium"
           >
             Reset
           </button>

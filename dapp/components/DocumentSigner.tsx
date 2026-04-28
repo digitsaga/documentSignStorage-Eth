@@ -138,51 +138,51 @@ export function DocumentSigner({ documentHash, onSigned }: DocumentSignerProps) 
     setTxHash('')
   }
   
-  return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-8">
-      <div className="flex items-center space-x-3 mb-6">
-        <div className="w-12 h-12 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center">
-          <PenTool className="w-6 h-6 text-white" />
+return (
+    <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-4 animate-fade-in">
+      <div className="flex items-center space-x-2 mb-4">
+        <div className="w-10 h-10 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center">
+          <PenTool className="w-5 h-5 text-white" />
         </div>
         <div>
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Sign Document</h2>
-          <p className="text-gray-600 dark:text-gray-300">Sign the document hash with your wallet</p>
-          <p className="text-gray-600 dark:text-gray-300">Account: {account} {isConnected ? 'Connected' : 'Not Connected'}</p>
+          <h2 className="text-lg font-bold text-gray-900 dark:text-white">Sign Document</h2>
+          <p className="text-xs text-gray-600 dark:text-gray-300">Sign the document hash with your wallet</p>
+          <p className="text-xs text-gray-500 dark:text-gray-400">Account: {account?.slice(0, 10)}... {isConnected ? 'Connected' : 'Not Connected'}</p>
         </div>
       </div>
 
       {!isConnected ? (
-        <div className="text-center py-12">
-          <div className="w-16 h-16 bg-yellow-100 dark:bg-yellow-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
-            <AlertCircle className="w-8 h-8 text-yellow-600 dark:text-yellow-400" />
+        <div className="text-center py-6">
+          <div className="w-10 h-10 bg-yellow-100 dark:bg-yellow-900/30 rounded-full flex items-center justify-center mx-auto mb-3">
+            <AlertCircle className="w-5 h-5 text-yellow-600 dark:text-yellow-400" />
           </div>
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+          <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-1">
             Wallet Not Connected {isConnected ? 'Connected' : 'Not Connected'}
           </h3>
-          <p className="text-gray-600 dark:text-gray-300 mb-6">
+          <p className="text-xs text-gray-600 dark:text-gray-300 mb-4">
             Please connect your wallet to sign documents
           </p>
         </div>
       ) : !documentHash ? (
-        <div className="text-center py-12">
-          <div className="w-16 h-16 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
-            <Upload className="w-8 h-8 text-blue-600 dark:text-blue-400" />
+        <div className="text-center py-6">
+          <div className="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center mx-auto mb-3">
+            <Upload className="w-5 h-5 text-blue-600 dark:text-blue-400" />
           </div>
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+          <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-1">
             No Document Hash
           </h3>
-          <p className="text-gray-600 dark:text-gray-300">
+          <p className="text-xs text-gray-600 dark:text-gray-300">
             Please upload a file first to generate its hash
           </p>
         </div>
       ) : (
-        <div className="space-y-6">
+        <div className="space-y-4">
           {/* Document Hash Display */}
-          <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
-            <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+          <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-3">
+            <h3 className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-1.5">
               Document Hash to Sign:
             </h3>
-            <code className="text-sm font-mono text-gray-900 dark:text-gray-100 break-all bg-white dark:bg-gray-800 p-2 rounded border">
+            <code className="text-xs font-mono text-gray-900 dark:text-gray-100 break-all bg-white dark:bg-gray-800 p-1.5 rounded border">
               {documentHash}
             </code>
           </div>
@@ -192,55 +192,55 @@ export function DocumentSigner({ documentHash, onSigned }: DocumentSignerProps) 
             <button
               onClick={handleSign}
               disabled={isSigning}
-              className="w-full flex items-center justify-center space-x-2 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 transition-colors"
+              className={`w-full flex items-center justify-center space-x-1.5 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 ${isSigning ? '' : 'hover:scale-[1.02]'} disabled:opacity-50 transition-colors duration-200 text-sm`}
             >
               {isSigning ? (
                 <>
-                  <Loader2 className="w-5 h-5 animate-spin" />
+                  <Loader2 className="w-4 h-4 animate-spin" />
                   <span>Signing...</span>
                 </>
               ) : (
                 <>
-                  <PenTool className="w-5 h-5" />
+                  <PenTool className="w-4 h-4" />
                   <span>Sign Document</span>
                 </>
               )}
             </button>
           )}
-      
+        
           {/* Signature Display */}
           {signature && (
-            <div className="space-y-4">
-              <div className="bg-green-50 dark:bg-green-900/20 rounded-lg p-4 border border-green-200 dark:border-green-800">
-                <div className="flex items-center space-x-2 text-green-700 dark:text-green-300 mb-3">
-                  <CheckCircle className="w-5 h-5" />
-                  <span className="font-semibold">Document Signed Successfully!</span>
+            <div className="space-y-3">
+              <div className="bg-green-50 dark:bg-green-900/20 rounded-lg p-3 border border-green-200 dark:border-green-800 animate-bounce-in">
+                <div className="flex items-center space-x-1.5 text-green-700 dark:text-green-300 mb-2">
+                  <CheckCircle className="w-4 h-4" />
+                  <span className="font-semibold text-sm">Document Signed Successfully!</span>
                 </div>
                 
-                <div className="space-y-3">
+                <div className="space-y-2">
                   <div>
-                    <label className="text-sm font-medium text-green-600 dark:text-green-400">
+                    <label className="text-xs font-medium text-green-600 dark:text-green-400">
                       Signature:
                     </label>
-                    <code className="block text-xs font-mono text-green-800 dark:text-green-200 break-all bg-green-100 dark:bg-green-800 p-2 rounded mt-1">
+                    <code className="block text-xs font-mono text-green-800 dark:text-green-200 break-all bg-green-100 dark:bg-green-800 p-1.5 rounded mt-1">
                       {signature}
                     </code>
                   </div>
                   
                   <div>
-                    <label className="text-sm font-medium text-green-600 dark:text-green-400">
+                    <label className="text-xs font-medium text-green-600 dark:text-green-400">
                       Timestamp:
                     </label>
-                    <code className="block text-xs font-mono text-green-800 dark:text-green-200 bg-green-100 dark:bg-green-800 p-2 rounded mt-1">
+                    <code className="block text-xs font-mono text-green-800 dark:text-green-200 bg-green-100 dark:bg-green-800 p-1.5 rounded mt-1">
                       {new Date(timestamp * 1000).toLocaleString()}
                     </code>
                   </div>
                   
                   <div>
-                    <label className="text-sm font-medium text-green-600 dark:text-green-400">
+                    <label className="text-xs font-medium text-green-600 dark:text-green-400">
                       Signer Address:
                     </label>
-                    <code className="block text-xs font-mono text-green-800 dark:text-green-200 bg-green-100 dark:bg-green-800 p-2 rounded mt-1">
+                    <code className="block text-xs font-mono text-green-800 dark:text-green-200 bg-green-100 dark:bg-green-800 p-1.5 rounded mt-1">
                       {account}
                     </code>
                   </div>
@@ -252,16 +252,16 @@ export function DocumentSigner({ documentHash, onSigned }: DocumentSignerProps) 
                 <button
                   onClick={handleStore}
                   disabled={isStoring}
-                  className="w-full flex items-center justify-center space-x-2 px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 disabled:opacity-50 transition-colors"
+                  className={`w-full flex items-center justify-center space-x-1.5 px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 ${isStoring ? '' : 'hover:scale-[1.02]'} disabled:opacity-50 transition-colors duration-200 text-sm`}
                 >
                   {isStoring ? (
                     <>
-                      <Loader2 className="w-5 h-5 animate-spin" />
+                      <Loader2 className="w-4 h-4 animate-spin" />
                       <span>Storing on Blockchain...</span>
                     </>
                   ) : (
                     <>
-                      <Shield className="w-5 h-5" />
+                      <Shield className="w-4 h-4" />
                       <span>Store on Blockchain</span>
                     </>
                   )}
@@ -270,13 +270,13 @@ export function DocumentSigner({ documentHash, onSigned }: DocumentSignerProps) 
 
               {/* Transaction Hash Display */}
               {txHash && (
-                <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4 border border-blue-200 dark:border-blue-800">
-                  <div className="flex items-center space-x-2 text-blue-700 dark:text-blue-300 mb-2">
-                    <CheckCircle className="w-5 h-5" />
-                    <span className="font-semibold">Transaction Confirmed!</span>
+                <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-3 border border-blue-200 dark:border-blue-800 animate-fade-in">
+                  <div className="flex items-center space-x-1.5 text-blue-700 dark:text-blue-300 mb-1.5">
+                    <CheckCircle className="w-4 h-4" />
+                    <span className="font-semibold text-sm">Transaction Confirmed!</span>
                   </div>
                   <div className="flex items-center space-x-2">
-                    <code className="text-sm font-mono text-blue-800 dark:text-blue-200 break-all">
+                    <code className="text-xs font-mono text-blue-800 dark:text-blue-200 break-all">
                       {txHash}
                     </code>
                     <a
@@ -285,7 +285,7 @@ export function DocumentSigner({ documentHash, onSigned }: DocumentSignerProps) 
                       rel="noopener noreferrer"
                       className="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-200"
                     >
-                      <ExternalLink className="w-4 h-4" />
+                      <ExternalLink className="w-3 h-3" />
                     </a>
                   </div>
                 </div>
@@ -294,7 +294,7 @@ export function DocumentSigner({ documentHash, onSigned }: DocumentSignerProps) 
               {/* Reset Button */}
               <button
                 onClick={reset}
-                className="w-full px-6 py-3 text-gray-600 dark:text-gray-300 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                className="w-full px-4 py-2 text-gray-600 dark:text-gray-300 border border-gray-300 dark:border-gray-600 rounded-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors text-sm"
               >
                 Reset
               </button>
@@ -305,12 +305,12 @@ export function DocumentSigner({ documentHash, onSigned }: DocumentSignerProps) 
 
       {/* Error Display */}
       {error && (
-        <div className="mt-6 bg-red-50 dark:bg-red-900/20 rounded-lg p-4 border border-red-200 dark:border-red-800">
-          <div className="flex items-center space-x-2 text-red-700 dark:text-red-300 mb-2">
-            <AlertCircle className="w-5 h-5" />
-            <span className="font-semibold">Error:</span>
+        <div className="mt-4 bg-red-50 dark:bg-red-900/20 rounded-lg p-3 border border-red-200 dark:border-red-800">
+          <div className="flex items-center space-x-1.5 text-red-700 dark:text-red-300 mb-1.5">
+            <AlertCircle className="w-4 h-4" />
+            <span className="font-semibold text-sm">Error:</span>
           </div>
-          <p className="text-sm text-red-800 dark:text-red-200">{error}</p>
+          <p className="text-xs text-red-800 dark:text-red-200">{error}</p>
         </div>
       )}
     </div>
